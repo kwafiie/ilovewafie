@@ -1686,7 +1686,11 @@
   <!-- =========================================================
        SEPARATE FIREBASE FIRESTORE MODULE (ISOLATED FROM UI)
        ========================================================= -->
-  <script type="module">
+  <script>
+  // Firebase backend config (project: ilovewafie) - added so Subscribe / Project Request save to Firestore and appear in the Admin panel. Design/content unchanged.
+  window.__firebase_config = "{\"apiKey\": \"AIzaSyBMXbYNrjcnbhK6C0vUYRh2nRMnXsaahBo\", \"authDomain\": \"ilovewafie.firebaseapp.com\", \"databaseURL\": \"https://ilovewafie-default-rtdb.firebaseio.com\", \"projectId\": \"ilovewafie\", \"storageBucket\": \"ilovewafie.firebasestorage.app\", \"messagingSenderId\": \"899930025855\", \"appId\": \"1:899930025855:web:fdc0752661c2e9b544f44a\", \"measurementId\": \"G-8BHYJKPCSE\"}";
+</script>
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
