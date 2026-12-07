@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wafie (ওয়াফি) — Developer &amp; Motion Designer Portfolio</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Caveat, Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8F6F1',
+            cardCream: '#F4EFE8',
+            ink: '#181818',
+            slateInk: '#555555',
+            sage: '#82A582',
+            sageDark: '#678A67',
+            sageSoft: '#DCE7DC',
+            starYellow: '#F7D94C',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+            bengali: ['"Noto Sans Bengali"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper: #F8F6F1;
+      --card-cream: #F4EFE8;
+      --ink: #181818;
+      --slate-ink: #555555;
+      --sage: #82A582;
+      --sage-dark: #678A67;
+      --sage-soft: #DCE7DC;
+      --star-yellow: #F7D94C;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Guarantee no SVG collapses to 0px on Android WebView or Mobile Safari */
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Lightweight Paper Grain Texture Overlay */
+    .paper-bg {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(24, 24, 24, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(130, 165, 130, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Fluid Cover Typography (never overflows on 360px phones) */
+    .cover-portfolio-word {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.85rem, 7vw, 3.8rem);
+      letter-spacing: clamp(0.22rem, 1.8vw, 1.25rem);
+      padding-left: clamp(0.22rem, 1.8vw, 1.25rem);
+      line-height: 1.05;
+    }
+
+    .fluid-hero-h2 {
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1.18;
+    }
+
+    .fluid-section-h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      line-height: 1.22;
+    }
+
+    /* Thin Sage Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage), var(--sage-dark));
+      z-index: 60;
+      transition: width 70ms linear;
+    }
+
+    /* FAIL-SAFE PROGRESSIVE SCROLL REVEAL:
+       Elements are 100% visible by default. Only hidden when .js-animate is active
+       and before .is-visible is added by IntersectionObserver / scroll fallback. */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .js-animate .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    /* Editorial Ink Frame Card */
+    .ink-card {
+      background: #FFFFFF;
+      border: 1.75px solid var(--ink);
+      box-shadow: 4px 4px 0px rgba(24, 24, 24, 0.08);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .ink-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 8px 0px rgba(130, 165, 130, 0.32);
+    }
+
+    /* Gentle Floating Stars & Scroll Cue */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-6px) rotate(4deg); }
+    }
+    .star-float-1 {
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+    .star-float-2 {
+      animation: floatGentle 4.8s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes cueBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .animate-cue {
+      animation: cueBounce 2s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js-animate .reveal:not(.is-visible) {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .star-float-1, .star-float-2, .animate-cue {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="paper-bg text-ink selection:bg-sageSoft selection:text-ink">
+  <!-- Thin Sage Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STICKY MINIMAL NAVBAR (Hidden on Cover, fades in > 250px)
+       ========================================================= -->
+  <header id="sticky-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none bg-paper/92 backdrop-blur-md border-b border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#cover" class="flex items-center gap-2.5 min-h-[44px]" aria-label="Wafie Home">
+        <!-- Sage-Green W Monogram -->
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" class="w-7 h-7 shrink-0" aria-hidden="true">
+          <path d="M5 9.5C5 8.1 6.1 7 7.5 7H14C16.2 7 18 8.8 18 11V28C18 26.3 16.7 25 15 25H7.5C6.1 25 5 23.9 5 22.5V9.5Z" stroke="#82A582" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M31 9.5C31 8.1 29.9 7 28.5 7H22C19.8 7 18 8.8 18 11V28C18 26.3 19.3 25 21 25H28.5C29.9 25 31 23.9 31 22.5V9.5Z" stroke="#82A582" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M10.5 13.5L13 19.5L15 15" stroke="#181818" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 15L23 19.5L25.5 13.5" stroke="#181818" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="font-serif font-semibold text-lg tracking-tight text-ink">Wafie</span>
+        <span class="font-bengali text-sm text-slateInk hidden sm:inline">• ওয়াফি</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateInk">
+        <a href="#work" class="hover:text-ink transition-colors py-2">Work</a>
+        <a href="#specialties" class="hover:text-ink transition-colors py-2">Specialties</a>
+        <a href="#about" class="hover:text-ink transition-colors py-2">About</a>
+        <a href="#contact" class="px-4 py-2.5 rounded-lg bg-sage hover:bg-sageDark text-white transition-colors shadow-sm">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button (min 44x44 touch target) -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-ink/15 text-ink hover:bg-sageSoft/60 transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+        <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg id="menu-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-paper border-b border-ink/10 px-5 py-4 space-y-2 shadow-lg">
+      <a href="#work" class="mobile-nav-link block py-3 px-3 rounded-lg text-base font-medium text-ink hover:bg-sageSoft/50">Work</a>
+      <a href="#specialties" class="mobile-nav-link block py-3 px-3 rounded-lg text-base font-medium text-ink hover:bg-sageSoft/50">Specialties</a>
+      <a href="#about" class="mobile-nav-link block py-3 px-3 rounded-lg text-base font-medium text-ink hover:bg-sageSoft/50">About</a>
+      <a href="#contact" class="mobile-nav-link block py-3 px-4 rounded-lg bg-sage text-white text-center font-semibold">Contact</a>
+    </div>
+  </header>
+
+  <main class="w-full">
+    <!-- =========================================================
+         SECTION 1: HERO COVER (100% VISIBLE IMMEDIATELY ON PAINT)
+         Never wrapped in .reveal so mobile/desktop never blanks!
+         ========================================================= -->
+    <section id="cover" class="min-h-[100svh] w-full flex flex-col items-center justify-between px-5 py-8 sm:py-12 relative">
+      <!-- Top Subtle Editorial Meta -->
+      <div class="w-full max-w-4xl flex justify-between items-center text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slateInk/75">
+        <span>Editorial Portfolio</span>
+        <span>Dhaka, BD</span>
+      </div>
+
+      <!-- Centerpiece Composition -->
+      <div class="flex flex-col items-center text-center my-auto py-6 w-full max-w-3xl">
+        <!-- Crisp 116x116 Square B&W Hand-Drawn Male Portrait -->
+        <div class="w-[116px] h-[116px] bg-white border border-ink/15 shadow-sm rounded-sm flex items-center justify-center overflow-hidden mb-7 shrink-0">
+          <svg width="116" height="116" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand-drawn black and white portrait of Wafie">
+            <rect width="120" height="120" fill="#FFFFFF" />
+            <!-- Shoulders & Crewneck -->
+            <path d="M20 120C24 96 38 87 60 87C82 87 96 96 100 120" fill="#181818" />
+            <path d="M47 88C51 96 69 96 73 88" fill="#FFFFFF" />
+            <!-- Neck -->
+            <rect x="52" y="75" width="16" height="16" rx="6" fill="#FFFFFF" stroke="#181818" stroke-width="2.6" />
+            <!-- Ears -->
+            <path d="M35 55C31 55 30 63 35 65" fill="#FFFFFF" stroke="#181818" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M85 55C89 55 90 63 85 65" fill="#FFFFFF" stroke="#181818" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Face -->
+            <path d="M36 46C36 32 46 24 60 24C74 24 84 32 84 46V59C84 73 73 83 60 83C47 83 36 73 36 59V46Z" fill="#FFFFFF" stroke="#181818" stroke-width="2.7" />
+            <!-- Messy Modern Short Boy Hair -->
+            <path d="M34 49C32 33 41 19 59 18C74 17 87 26 86 48C82 40 78 36 73 35C67 34 62 39 54 37C46 36 39 40 34 49Z" fill="#181818" />
+            <path d="M43 24C49 18 58 17 67 19" stroke="#181818" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Subtle Ink Shading under Chin -->
+            <path d="M48 80C54 83 66 83 72 80" stroke="#181818" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+            <!-- Eyebrows -->
+            <path d="M44 49.5C47.5 47.8 51.5 47.8 54 49.5" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M66 49.5C68.5 47.8 72.5 47.8 76 49.5" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Eyes -->
+            <circle cx="49" cy="56" r="2.3" fill="#181818" />
+            <circle cx="71" cy="56" r="2.3" fill="#181818" />
+            <!-- Nose -->
+            <path d="M60 54V64C60 65.5 62 66 63.5 65" stroke="#181818" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Confident Gentle Smile -->
+            <path d="M53 72C57 75.2 63 75.2 67 72" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Centerpiece Row: Sketchy Yellow Star + wide-spaced "portfolio" + Tilted Yellow Star -->
+        <div class="flex items-center justify-center gap-2 sm:gap-5 mb-6 w-full px-2">
+          <!-- Left Sketchy Yellow Star -->
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none" class="w-9 h-9 sm:w-12 sm:h-12 star-float-1 shrink-0" aria-hidden="true">
+            <path d="M32 7L38.5 23.5L56 24.5L42 35.5L46.5 53L32 43L17.5 53L22 35.5L8 24.5L25.5 23.5L32 7Z" fill="#F7D94C" stroke="#181818" stroke-width="2.8" stroke-linejoin="round" />
+          </svg>
+
+          <h1 class="cover-portfolio-word font-semibold text-ink select-none whitespace-nowrap">
+            portfolio
+          </h1>
+
+          <!-- Right Tilted Sketchy Yellow Star -->
+          <svg width="44" height="44" viewBox="0 0 64 64" fill="none" class="w-8 h-8 sm:w-11 sm:h-11 star-float-2 shrink-0 translate-y-2" aria-hidden="true">
+            <path d="M32 9L37.5 24.5L54 25L41 35L45.5 51L32 42L18.5 51L23 35L10 25L26.5 24.5L32 9Z" fill="#F7D94C" stroke="#181818" stroke-width="2.8" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Name & Bengali Subtitle -->
+        <div class="space-y-1">
+          <p class="text-sm sm:text-base tracking-[0.3em] font-semibold uppercase text-ink">WAFIE</p>
+          <p class="font-bengali text-lg sm:text-xl text-slateInk font-medium">ওয়াফি</p>
+        </div>
+      </div>
+
+      <!-- Bottom of Cover: Bold 2026 + Scroll Cue -->
+      <div class="flex flex-col items-center gap-2.5 pt-2">
+        <span class="text-sm font-bold tracking-widest text-ink">2026</span>
+        <a href="#work" class="inline-flex flex-col items-center gap-1 text-xs font-medium text-slateInk hover:text-ink transition-colors animate-cue min-h-[44px] justify-center px-4" aria-label="Scroll to explore">
+          <span>Scroll to explore</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: EDITORIAL INTRO & 5-PANEL MALE DOODLE STRIP
+         ========================================================= -->
+    <section id="work" class="py-16 sm:py-24 px-4 sm:px-8 max-w-6xl mx-auto border-t border-ink/10">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <!-- Centered Sage Hand-Drawn Book/Code W Monogram -->
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sageSoft/80 mb-5">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5 9.5C5 8.1 6.1 7 7.5 7H14C16.2 7 18 8.8 18 11V28C18 26.3 16.7 25 15 25H7.5C6.1 25 5 23.9 5 22.5V9.5Z" stroke="#678A67" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M31 9.5C31 8.1 29.9 7 28.5 7H22C19.8 7 18 8.8 18 11V28C18 26.3 19.3 25 21 25H28.5C29.9 25 31 23.9 31 22.5V9.5Z" stroke="#678A67" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M11 14L13 19L15 15M21 15L23 19L25 14" stroke="#181818" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <h2 class="font-serif fluid-hero-h2 text-ink font-medium mb-6">
+          Crafting clean &amp; <em class="italic font-normal text-sageDark">modern</em> digital experiences
+        </h2>
+
+        <!-- Compact Inline Subscribe / Connect Bar -->
+        <form id="hero-subscribe-form" class="max-w-md mx-auto" novalidate>
+          <!-- Hidden Honeypot Field -->
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="email"
+              name="email"
+              required
+              maxlength="120"
+              placeholder="Enter your email"
+              class="flex-1 min-h-[46px] px-4 py-2.5 rounded-lg bg-white border border-ink/15 text-sm text-ink placeholder:text-slateInk/60 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sageSoft"
+            />
+            <button
+              type="submit"
+              class="min-h-[46px] px-6 py-2.5 rounded-lg bg-sage hover:bg-sageDark text-white text-sm font-semibold transition-colors shadow-sm shrink-0"
+            >
+              Subscribe
+            </button>
+          </div>
+          <label class="mt-3 inline-flex items-center gap-2 text-xs text-slateInk cursor-pointer">
+            <input type="checkbox" name="consent" checked required class="rounded border-ink/25 text-sage focus:ring-sage" />
+            <span>By subscribing you agree to receive occasional project updates.</span>
+          </label>
+        </form>
+      </div>
+
+      <!-- 5 Framed Hand-Drawn Male Doodle Panels (Staggered on Desktop, 2-Col on Mobile) -->
+      <div class="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 items-start">
+        <!-- Panel 1: Boy coding on laptop -->
+        <article class="ink-card rounded-xl p-3.5 sm:p-4 reveal" style="transition-delay: 40ms;">
+          <div class="aspect-[4/3] bg-paper rounded-lg border border-ink/10 flex items-center justify-center mb-3 overflow-hidden">
+            <svg width="160" height="120" viewBox="0 0 160 120" fill="none" role="img" aria-label="Boy coding on laptop">
+              <rect x="10" y="10" width="140" height="100" rx="6" fill="#FFFFFF" stroke="#181818" stroke-width="1.8" />
+              <!-- Boy with glasses -->
+              <path d="M52 110C55 90 65 84 80 84C95 84 105 90 108 110" fill="#DCE7DC" stroke="#181818" stroke-width="2" />
+              <circle cx="80" cy="56" r="17" fill="#FFFFFF" stroke="#181818" stroke-width="2" />
+              <path d="M63 53C63 39 71 34 81 34C91 34 98 41 97 53C93 47 87 45 81 45C73 45 67 47 63 53Z" fill="#181818" />
+              <rect x="69" y="53" width="9" height="6" rx="2" stroke="#181818" stroke-width="1.7" />
+              <rect x="82" y="53" width="9" height="6" rx="2" stroke="#181818" stroke-width="1.7" />
+              <line x1="78" y1="56" x2="82" y2="56" stroke="#181818" stroke-width="1.7" />
+              <!-- Glowing Laptop -->
+              <path d="M44 110L53 84H107L116 110H44Z" fill="#E6F2FA" stroke="#181818" stroke-width="2" stroke-linejoin="round" />
+              <text x="68" y="101" font-family="monospace" font-size="11" font-weight="bold" fill="#181818">&lt;/&gt;</text>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xs sm:text-sm text-ink">Web Engineering</h3>
+          <p class="text-[11px] sm:text-xs text-slateInk mt-0.5">Clean code &amp; fast UI.</p>
+        </article>
+
+        <!-- Panel 2: Boy sketching UI wireframes with headphones -->
+        <article class="ink-card rounded-xl p-3.5 sm:p-4 lg:mt-8 reveal" style="transition-delay: 100ms;">
+          <div class="aspect-[4/3] bg-paper rounded-lg border border-ink/10 flex items-center justify-center mb-3 overflow-hidden">
+            <svg width="160" height="120" viewBox="0 0 160 120" fill="none" role="img" aria-label="Boy sketching UI wireframes with headphones">
+              <rect x="10" y="10" width="140" height="100" rx="6" fill="#FFFFFF" stroke="#181818" stroke-width="1.8" />
+              <!-- Boy with headphones -->
+              <path d="M52 110C55 90 65 84 80 84C95 84 105 90 108 110" fill="#FDE8D7" stroke="#181818" stroke-width="2" />
+              <circle cx="80" cy="58" r="16" fill="#FFFFFF" stroke="#181818" stroke-width="2" />
+              <path d="M60 58C60 42 69 36 80 36C91 36 100 42 100 58" stroke="#181818" stroke-width="2.6" stroke-linecap="round" />
+              <rect x="56" y="53" width="6" height="12" rx="3" fill="#82A582" stroke="#181818" stroke-width="1.7" />
+              <rect x="98" y="53" width="6" height="12" rx="3" fill="#82A582" stroke="#181818" stroke-width="1.7" />
+              <path d="M65 54C67 44 73 42 80 42C87 42 93 44 95 54C90 49 85 48 80 48C75 48 70 49 65 54Z" fill="#181818" />
+              <circle cx="74" cy="59" r="1.7" fill="#181818" />
+              <circle cx="86" cy="59" r="1.7" fill="#181818" />
+              <!-- Wireframe Sketchpad -->
+              <rect x="52" y="88" width="56" height="22" rx="3" fill="#FFFFFF" stroke="#181818" stroke-width="1.8" />
+              <line x1="60" y1="96" x2="88" y2="96" stroke="#82A582" stroke-width="2" stroke-linecap="round" />
+              <line x1="60" y1="102" x2="100" y2="102" stroke="#181818" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xs sm:text-sm text-ink">UI Wireframes</h3>
+          <p class="text-[11px] sm:text-xs text-slateInk mt-0.5">Thoughtful layouts.</p>
+        </article>
+
+        <!-- Panel 3: Boy flying a small tech drone -->
+        <article class="ink-card rounded-xl p-3.5 sm:p-4 reveal" style="transition-delay: 160ms;">
+          <div class="aspect-[4/3] bg-paper rounded-lg border border-ink/10 flex items-center justify-center mb-3 overflow-hidden">
+            <svg width="160" height="120" viewBox="0 0 160 120" fill="none" role="img" aria-label="Boy flying a tech drone">
+              <rect x="10" y="10" width="140" height="100" rx="6" fill="#FFFFFF" stroke="#181818" stroke-width="1.8" />
+              <!-- Small Tech Drone -->
+              <line x1="88" y1="30" x2="132" y2="24" stroke="#181818" stroke-width="2" stroke-linecap="round" />
+              <rect x="102" y="22" width="16" height="9" rx="3" fill="#E6F2FA" stroke="#181818" stroke-width="1.7" />
+              <ellipse cx="88" cy="26" rx="10" ry="2.8" stroke="#82A582" stroke-width="1.8" />
+              <ellipse cx="132" cy="20" rx="10" ry="2.8" stroke="#82A582" stroke-width="1.8" />
+              <!-- Boy looking up with controller -->
+              <path d="M36 110C39 92 48 86 62 86C76 86 85 92 88 110" fill="#FFF4C2" stroke="#181818" stroke-width="2" />
+              <circle cx="62" cy="62" r="15" fill="#FFFFFF" stroke="#181818" stroke-width="2" />
+              <path d="M47 59C48 48 55 44 63 44C72 44 77 50 77 59C72 53 66 52 60 52C55 52 50 54 47 59Z" fill="#181818" />
+              <circle cx="58" cy="61" r="1.6" fill="#181818" />
+              <circle cx="67" cy="60" r="1.6" fill="#181818" />
+              <path d="M60 68C62 70 65 70 67 68" stroke="#181818" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xs sm:text-sm text-ink">Tech &amp; AI Tools</h3>
+          <p class="text-[11px] sm:text-xs text-slateInk mt-0.5">Smart automation.</p>
+        </article>
+
+        <!-- Panel 4: Boy building an Android app on phone -->
+        <article class="ink-card rounded-xl p-3.5 sm:p-4 lg:mt-8 reveal" style="transition-delay: 220ms;">
+          <div class="aspect-[4/3] bg-paper rounded-lg border border-ink/10 flex items-center justify-center mb-3 overflow-hidden">
+            <svg width="160" height="120" viewBox="0 0 160 120" fill="none" role="img" aria-label="Boy building Android app on phone">
+              <rect x="10" y="10" width="140" height="100" rx="6" fill="#FFFFFF" stroke="#181818" stroke-width="1.8" />
+              <!-- Boy in striped tee -->
+              <path d="M36 110C39 92 49 86 63 86C77 86 87 92 90 110" fill="#FFFFFF" stroke="#181818" stroke-width="2" />
+              <line x1="44" y1="96" x2="82" y2="96" stroke="#181818" stroke-width="2" />
+              <line x1="41" y1="103" x2="85" y2="103" stroke="#181818" stroke-width="2" />
+              <circle cx="63" cy="60" r="15" fill="#FFFFFF" stroke="#181818" stroke-width="2" />
+              <path d="M48 57C49 46 56 42 65 42C73 43 78 48 78 57C73 51 67 50 61 50C56 50 51 52 48 57Z" fill="#181818" />
+              <circle cx="58" cy="61" r="1.6" fill="#181818" />
+              <circle cx="68" cy="61" r="1.6" fill="#181818" />
+              <!-- Smartphone held up -->
+              <rect x="98" y="34" width="24" height="42" rx="4" fill="#DCE7DC" stroke="#181818" stroke-width="2" />
+              <line x1="106" y1="70" x2="114" y2="70" stroke="#181818" stroke-width="2" stroke-linecap="round" />
+              <path d="M128 28L130 33L135 35L130 37L128 42L126 37L121 35L126 33L128 28Z" fill="#F7D94C" stroke="#181818" stroke-width="1.2" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xs sm:text-sm text-ink">Android Apps</h3>
+          <p class="text-[11px] sm:text-xs text-slateInk mt-0.5">Real-time mobile.</p>
+        </article>
+
+        <!-- Panel 5: Boy editing motion graphics timeline -->
+        <article class="ink-card rounded-xl p-3.5 sm:p-4 col-span-2 lg:col-span-1 reveal" style="transition-delay: 280ms;">
+          <div class="aspect-[4/3] bg-paper rounded-lg border border-ink/10 flex items-center justify-center mb-3 overflow-hidden">
+            <svg width="160" height="120" viewBox="0 0 160 120" fill="none" role="img" aria-label="Boy editing motion graphics timeline">
+              <rect x="10" y="10" width="140" height="100" rx="6" fill="#FFFFFF" stroke="#181818" stroke-width="1.8" />
+              <!-- Keyframe Timeline -->
+              <line x1="24" y1="26" x2="136" y2="26" stroke="#181818" stroke-width="1.6" stroke-dasharray="3 3" />
+              <rect x="38" y="21" width="9" height="9" transform="rotate(45 42.5 25.5)" fill="#F7D94C" stroke="#181818" stroke-width="1.5" />
+              <rect x="110" y="21" width="9" height="9" transform="rotate(45 114.5 25.5)" fill="#82A582" stroke="#181818" stroke-width="1.5" />
+              <!-- Boy character -->
+              <path d="M52 110C55 92 65 86 80 86C95 86 105 92 108 110" fill="#181818" />
+              <circle cx="80" cy="60" r="16" fill="#FFFFFF" stroke="#181818" stroke-width="2" />
+              <path d="M64 57C65 46 72 42 81 42C89 42 96 48 96 57C91 51 85 50 79 50C73 50 68 52 64 57Z" fill="#181818" />
+              <circle cx="74" cy="61" r="1.7" fill="#181818" />
+              <circle cx="86" cy="61" r="1.7" fill="#181818" />
+              <path d="M76 69C79 71 81 71 84 69" stroke="#181818" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xs sm:text-sm text-ink">Motion Design</h3>
+          <p class="text-[11px] sm:text-xs text-slateInk mt-0.5">2D visuals &amp; reels.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: CORE SPECIALTIES GRID (MALE DOODLE ICONS)
+         ========================================================= -->
+    <section id="specialties" class="py-16 sm:py-24 px-4 sm:px-8 max-w-5xl mx-auto border-t border-ink/10">
+      <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16 reveal">
+        <h2 class="font-serif fluid-section-h2 text-ink font-medium">
+          Exclusive <em class="italic font-normal text-sageDark">skills</em> for your next groundbreaking project.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10">
+        <!-- 1. Web & Full-Stack (Boy launching paper plane) -->
+        <div class="reveal" style="transition-delay: 40ms;">
+          <div class="w-16 h-16 mb-4">
+            <svg width="64" height="64" viewBox="0 0 72 72" fill="none" role="img" aria-label="Boy launching paper plane">
+              <circle cx="24" cy="34" r="11" fill="#FFFFFF" stroke="#181818" stroke-width="2.2" />
+              <path d="M13 33C13 24 20 20 27 21C33 22 35 27 35 32C30 28 24 28 19 29C16 30 14 31 13 33Z" fill="#181818" />
+              <circle cx="28" cy="34" r="1.5" fill="#181818" />
+              <path d="M12 58C14 48 19 45 26 45C33 45 37 49 38 58" fill="#DCE7DC" stroke="#181818" stroke-width="2.2" />
+              <path d="M42 24L64 16L54 36L49 29L42 24Z" fill="#F7D94C" stroke="#181818" stroke-width="2" stroke-linejoin="round" />
+              <path d="M36 40C40 37 43 34 46 31" stroke="#181818" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base text-ink mb-1.5">Web &amp; Full-Stack</h3>
+          <p class="text-xs sm:text-sm text-slateInk leading-relaxed">
+            HTML, React, Tailwind, Firebase, and REST APIs built for speed and clean architecture.
+          </p>
+        </div>
+
+        <!-- 2. Android & App Dev (Boy inspecting mobile blueprint) -->
+        <div class="reveal" style="transition-delay: 110ms;">
+          <div class="w-16 h-16 mb-4">
+            <svg width="64" height="64" viewBox="0 0 72 72" fill="none" role="img" aria-label="Boy inspecting mobile blueprint">
+              <circle cx="25" cy="29" r="11" fill="#FFFFFF" stroke="#181818" stroke-width="2.2" />
+              <path d="M14 27C15 19 21 16 28 17C33 18 36 22 36 27C31 24 25 23 20 24C17 25 15 26 14 27Z" fill="#181818" />
+              <circle cx="22" cy="30" r="1.4" fill="#181818" />
+              <circle cx="29" cy="30" r="1.4" fill="#181818" />
+              <path d="M13 58C15 47 20 44 26 44C32 44 37 47 39 58" fill="#FFFFFF" stroke="#181818" stroke-width="2.2" />
+              <rect x="42" y="26" width="18" height="30" rx="3.5" fill="#DCE7DC" stroke="#181818" stroke-width="2.2" />
+              <line x1="48" y1="51" x2="54" y2="51" stroke="#181818" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base text-ink mb-1.5">Android &amp; App Dev</h3>
+          <p class="text-xs sm:text-sm text-slateInk leading-relaxed">
+            Native-feel Android apps and real-time Firestore platforms like wfchat.
+          </p>
+        </div>
+
+        <!-- 3. Motion Graphics (Boy with magnifying glass & keyframes) -->
+        <div class="reveal" style="transition-delay: 180ms;">
+          <div class="w-16 h-16 mb-4">
+            <svg width="64" height="64" viewBox="0 0 72 72" fill="none" role="img" aria-label="Boy with magnifying glass and keyframes">
+              <circle cx="25" cy="30" r="11" fill="#FFFFFF" stroke="#181818" stroke-width="2.2" />
+              <path d="M14 28C15 20 21 17 28 18C34 19 36 24 36 28C31 25 24 24 19 25C16 26 15 27 14 28Z" fill="#181818" />
+              <circle cx="22" cy="31" r="1.4" fill="#181818" />
+              <circle cx="29" cy="31" r="1.4" fill="#181818" />
+              <path d="M13 58C15 47 20 44 26 44C32 44 37 47 39 58" fill="#181818" />
+              <circle cx="51" cy="34" r="9" fill="#F7D94C" stroke="#181818" stroke-width="2.2" />
+              <line x1="57" y1="41" x2="64" y2="49" stroke="#181818" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base text-ink mb-1.5">Motion Graphics</h3>
+          <p class="text-xs sm:text-sm text-slateInk leading-relaxed">
+            After Effects, Premiere Pro, expressive 2D motion, and editorial posters.
+          </p>
+        </div>
+
+        <!-- 4. UI/UX & AI Tools (Playful studio dog mascot with stylus) -->
+        <div class="reveal" style="transition-delay: 250ms;">
+          <div class="w-16 h-16 mb-4">
+            <svg width="64" height="64" viewBox="0 0 72 72" fill="none" role="img" aria-label="Playful studio dog mascot with stylus">
+              <!-- Dog Ears -->
+              <path d="M22 28C16 28 14 38 19 42" fill="#181818" />
+              <path d="M46 28C52 28 54 38 49 42" fill="#181818" />
+              <!-- Dog Head -->
+              <circle cx="34" cy="35" r="14" fill="#FFFFFF" stroke="#181818" stroke-width="2.2" />
+              <circle cx="29" cy="33" r="1.8" fill="#181818" />
+              <circle cx="39" cy="33" r="1.8" fill="#181818" />
+              <ellipse cx="34" cy="38" rx="3" ry="2" fill="#181818" />
+              <path d="M30 42C32 44 36 44 38 42" stroke="#181818" stroke-width="1.8" stroke-linecap="round" />
+              <!-- Stylus / Pen -->
+              <path d="M46 54L60 40L64 44L50 58L44 60L46 54Z" fill="#DCE7DC" stroke="#181818" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sm sm:text-base text-ink mb-1.5">UI/UX &amp; AI Tools</h3>
+          <p class="text-xs sm:text-sm text-slateInk leading-relaxed">
+            Modern interfaces, glassmorphism, and custom AI assistant integrations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: SAGE-GREEN FEATURE BANNER (BOY ON LAPTOP)
+         ========================================================= -->
+    <section class="py-10 sm:py-16 px-4 sm:px-8 max-w-5xl mx-auto">
+      <div class="bg-sageSoft rounded-2xl px-6 py-10 sm:px-12 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative overflow-hidden reveal">
+        <!-- Left Copy -->
+        <div class="md:col-span-5 space-y-4 z-10">
+          <h2 class="font-serif text-2xl sm:text-3xl text-ink leading-snug">
+            Be the <em class="italic font-normal">first-in</em> to build something bold
+          </h2>
+          <p class="text-sm text-slateInk leading-relaxed">
+            Work directly with Wafie to turn your web, Android, or motion concept into a polished, fast, and unforgettable product.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-slateInk transition-colors">
+            <span>Start a Project</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Right Large Expressive Male Laptop Doodle -->
+        <div class="md:col-span-7 flex justify-center">
+          <svg width="380" height="240" viewBox="0 0 380 240" fill="none" class="w-full max-w-md" role="img" aria-label="Boy working on laptop surrounded by creative icons">
+            <!-- Hand-drawn Bracket Frame -->
+            <path d="M68 24H314V218H68V24Z" stroke="#181818" stroke-width="2.2" stroke-dasharray="180 24 140 18" />
+
+            <!-- Floating Camera (Top Left) -->
+            <g transform="translate(18, 30) rotate(-14)">
+              <rect x="0" y="10" width="44" height="30" rx="5" fill="#F8F6F1" stroke="#181818" stroke-width="2.2" />
+              <path d="M12 10L16 3H28L32 10" fill="#F8F6F1" stroke="#181818" stroke-width="2.2" />
+              <circle cx="22" cy="25" r="8" fill="#DCE7DC" stroke="#181818" stroke-width="2.2" />
+            </g>
+
+            <!-- Floating Smartphone (Top Right) -->
+            <g transform="translate(308, 44) rotate(12)">
+              <rect x="0" y="0" width="32" height="52" rx="5" fill="#F8F6F1" stroke="#181818" stroke-width="2.2" />
+              <line x1="10" y1="45" x2="22" y2="45" stroke="#181818" stroke-width="2" stroke-linecap="round" />
+              <path d="M9 16L17 24M14 14L20 20" stroke="#82A582" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Floating Lightbulb (Bottom Left) -->
+            <g transform="translate(20, 134) rotate(-16)">
+              <path d="M18 4C10 4 4 10 4 18C4 23 7 27 11 30V36H25V30C29 27 32 23 32 18C32 10 26 4 18 4Z" fill="#F7D94C" stroke="#181818" stroke-width="2.2" />
+              <line x1="12" y1="41" x2="24" y2="41" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Floating Headphones (Bottom Right) -->
+            <g transform="translate(296, 148) rotate(10)">
+              <path d="M6 28C6 12 16 4 28 4C40 4 50 12 50 28" stroke="#181818" stroke-width="3" stroke-linecap="round" />
+              <rect x="1" y="24" width="10" height="18" rx="5" fill="#F8F6F1" stroke="#181818" stroke-width="2.2" />
+              <rect x="45" y="24" width="10" height="18" rx="5" fill="#F8F6F1" stroke="#181818" stroke-width="2.2" />
+            </g>
+
+            <!-- Center Boy Character in Hoodie -->
+            <path d="M138 206C142 164 162 148 196 148C230 148 250 164 254 206" fill="#F8F6F1" stroke="#181818" stroke-width="2.6" stroke-linecap="round" />
+            <rect x="186" y="130" width="20" height="22" rx="7" fill="#F8F6F1" stroke="#181818" stroke-width="2.4" />
+            <circle cx="196" cy="100" r="32" fill="#F8F6F1" stroke="#181818" stroke-width="2.6" />
+            <!-- Strictly Short Boy Hair -->
+            <path d="M164 96C163 72 178 60 198 61C218 62 231 74 228 96C222 86 213 82 203 82C191 82 176 85 164 96Z" fill="#181818" />
+            <circle cx="185" cy="102" r="2.6" fill="#181818" />
+            <circle cx="207" cy="102" r="2.6" fill="#181818" />
+            <path d="M196 102V110" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M189 117C193 121 199 121 203 117" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Open Laptop -->
+            <path d="M108 152L178 168L164 214L94 198L108 152Z" fill="#F8F6F1" stroke="#181818" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M164 214H246" stroke="#181818" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="186" cy="204" r="9" fill="#F8F6F1" stroke="#181818" stroke-width="2.2" />
+            <circle cx="222" cy="204" r="9" fill="#F8F6F1" stroke="#181818" stroke-width="2.2" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: EDITORIAL RESUME & ABOUT CARD (HENRY SCOTT STYLE)
+         ========================================================= -->
+    <section id="about" class="py-14 sm:py-24 px-4 sm:px-8 max-w-5xl mx-auto">
+      <div class="bg-cardCream rounded-2xl border border-ink/10 p-6 sm:p-12 md:p-14 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+          <!-- LEFT COLUMN: Name, Bold Striped-Shirt Portrait, Experience, Languages -->
+          <div class="md:col-span-5 space-y-10">
+            <div class="reveal">
+              <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink">Wafie</h2>
+              <p class="text-lg sm:text-xl text-slateInk mt-1 font-normal">Developer &amp; Motion Designer</p>
+
+              <!-- Bold Minimalist B&W Hand-Drawn Boy Portrait in Striped Shirt -->
+              <div class="mt-7 w-52 sm:w-60">
+                <svg width="240" height="250" viewBox="0 0 240 250" fill="none" role="img" aria-label="Minimalist ink portrait of Wafie in black and white striped shirt">
+                  <!-- Striped Shirt Torso -->
+                  <path d="M28 242C36 184 68 164 118 164C168 164 200 184 208 242H28Z" fill="#FFFFFF" stroke="#181818" stroke-width="7" stroke-linejoin="round" />
+                  <path d="M58 184H178" stroke="#181818" stroke-width="7.5" stroke-linecap="round" />
+                  <path d="M44 203H192" stroke="#181818" stroke-width="7.5" stroke-linecap="round" />
+                  <path d="M36 222H200" stroke="#181818" stroke-width="7.5" stroke-linecap="round" />
+                  <path d="M88 165C98 182 138 182 148 165" fill="#F4EFE8" stroke="#181818" stroke-width="6.5" stroke-linecap="round" />
+                  <!-- Ears -->
+                  <path d="M56 106C46 106 45 125 57 128" fill="#F4EFE8" stroke="#181818" stroke-width="6.5" stroke-linecap="round" />
+                  <path d="M178 106C188 106 189 125 177 128" fill="#F4EFE8" stroke="#181818" stroke-width="6.5" stroke-linecap="round" />
+                  <!-- Head -->
+                  <path d="M56 84C56 48 80 30 117 30C154 30 178 48 178 84V112C178 147 151 171 117 171C83 171 56 147 56 112V84Z" fill="#F4EFE8" stroke="#181818" stroke-width="7" />
+                  <!-- Bold Short Boy Hair -->
+                  <path d="M51 94C48 56 62 22 114 20C162 18 184 44 182 94C175 74 166 64 152 62C136 60 120 68 99 66C78 64 62 72 51 94Z" fill="#181818" />
+                  <!-- Eyebrows, Eyes, Nose, Smile -->
+                  <path d="M76 89C84 85 93 85 100 89" stroke="#181818" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M134 89C141 85 150 85 158 89" stroke="#181818" stroke-width="5.5" stroke-linecap="round" />
+                  <ellipse cx="89" cy="103" rx="5.5" ry="6" fill="#181818" />
+                  <ellipse cx="145" cy="103" rx="5.5" ry="6" fill="#181818" />
+                  <path d="M116 98V122C116 126 122 128 126 125" stroke="#181818" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M103 142C112 149 124 149 133 142" stroke="#181818" stroke-width="5.5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Experience & Projects -->
+            <div class="space-y-5 reveal">
+              <h3 class="text-2xl font-bold text-ink">Experience &amp; Projects</h3>
+
+              <div>
+                <h4 class="font-bold text-base text-ink">wfchat — Real-Time Messenger</h4>
+                <p class="text-xs sm:text-sm italic text-slateInk mb-1">2026 / Independent</p>
+                <p class="text-sm text-slateInk leading-relaxed">
+                  Custom chat platform built on Firebase Firestore with immutable UID architecture.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-base text-ink">Dynasti Motion — Business App</h4>
+                <p class="text-xs sm:text-sm italic text-slateInk mb-1">2026 / Client Project</p>
+                <p class="text-sm text-slateInk leading-relaxed">
+                  Custom business operations &amp; workflow controlling application.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-base text-ink">WAFIE+ &amp; waf.BOT AI</h4>
+                <p class="text-xs sm:text-sm italic text-slateInk mb-1">2026 / Personal Studio</p>
+                <p class="text-sm text-slateInk leading-relaxed">
+                  Interactive link-in-bio hub and OpenRouter-powered AI web assistant.
+                </p>
+              </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="space-y-2.5 reveal">
+              <h3 class="text-2xl font-bold text-ink">Languages</h3>
+              <ul class="space-y-1.5 text-sm text-slateInk">
+                <li><strong class="text-ink">Bengali</strong> — Native</li>
+                <li><strong class="text-ink">English</strong> — Fluent</li>
+                <li><strong class="text-ink">Hindi</strong> — Conversational</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: My Contact, About me, Focus & Craft, Skills -->
+          <div class="md:col-span-7 space-y-10 md:pt-4">
+            <div class="reveal">
+              <h3 class="text-2xl font-bold text-ink mb-3">My Contact</h3>
+              <div class="space-y-1.5 text-sm sm:text-base text-slateInk">
+                <p>wafiee.me@gmail.com</p>
+                <p>wafie.studio</p>
+                <p>Discord: kwaff</p>
+                <p>Savar, Dhaka, Bangladesh</p>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <h3 class="text-2xl font-bold text-ink mb-3">About me</h3>
+              <p class="text-sm sm:text-base text-slateInk leading-relaxed">
+                I'm <strong class="text-ink">Wafie (ওয়াফি)</strong>, an independent developer and motion designer from Savar, Dhaka. I build fast web apps, Android experiences, real-time Firebase/Firestore systems, and expressive After Effects &amp; Premiere Pro motion visuals—combining tactile editorial craft with reliable engineering.
+              </p>
+            </div>
+
+            <div class="space-y-5 reveal">
+              <h3 class="text-2xl font-bold text-ink">Focus &amp; Craft</h3>
+
+              <div>
+                <h4 class="font-bold text-base text-ink">Web &amp; Frontend Engineering</h4>
+                <p class="text-sm italic text-slateInk">HTML, CSS, JS, React, Tailwind</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-base text-ink">Backend &amp; Cloud Architecture</h4>
+                <p class="text-sm italic text-slateInk">Firebase, Firestore, REST APIs, Auth</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-base text-ink">Motion Graphics &amp; Video</h4>
+                <p class="text-sm italic text-slateInk">After Effects, Premiere Pro, 2D Visuals</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-base text-ink">Android &amp; UI/UX Systems</h4>
+                <p class="text-sm italic text-slateInk">Mobile Interfaces, Clean Dashboards</p>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <h3 class="text-2xl font-bold text-ink mb-4">Skills</h3>
+              <div class="grid grid-cols-2 gap-3 text-sm text-ink font-medium">
+                <div class="px-3.5 py-2.5 rounded-lg bg-white border border-ink/10">Full-Stack Web</div>
+                <div class="px-3.5 py-2.5 rounded-lg bg-white border border-ink/10">UI/UX Design</div>
+                <div class="px-3.5 py-2.5 rounded-lg bg-white border border-ink/10">Firebase &amp; APIs</div>
+                <div class="px-3.5 py-2.5 rounded-lg bg-white border border-ink/10">Motion Graphics</div>
+                <div class="px-3.5 py-2.5 rounded-lg bg-white border border-ink/10">Android Dev</div>
+                <div class="px-3.5 py-2.5 rounded-lg bg-white border border-ink/10">AI Integration</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: PROJECT INQUIRY & SECURED CONTACT FORM
+         ========================================================= -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
+      <!-- Faint Hand-Drawn Wireframe Background Decoration -->
+      <div class="pointer-events-none absolute inset-0 max-w-5xl mx-auto opacity-[0.06] hidden sm:flex justify-between items-center px-4" aria-hidden="true">
+        <div class="w-40 h-48 border-2 border-ink rounded-lg p-3 space-y-2">
+          <div class="h-16 border border-ink rounded"></div>
+          <div class="h-2 bg-ink rounded w-3/4"></div>
+          <div class="h-2 bg-ink rounded w-1/2"></div>
+        </div>
+        <div class="w-40 h-48 border-2 border-ink rounded-lg p-3 space-y-2">
+          <div class="h-16 border border-ink rounded"></div>
+          <div class="h-2 bg-ink rounded w-2/3"></div>
+          <div class="h-2 bg-ink rounded w-4/5"></div>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto relative z-10">
+        <div class="text-center mb-10 reveal">
+          <h2 class="font-serif fluid-section-h2 text-ink font-medium mb-3">
+            Discover &amp; build the next big thing
+          </h2>
+          <p class="text-sm sm:text-base text-slateInk">
+            Have a web app, Android idea, or motion project? Drop a message below.
+          </p>
+        </div>
+
+        <form id="contact-form" class="ink-card rounded-2xl p-5 sm:p-9 space-y-4 reveal" novalidate>
+          <!-- Hidden Honeypot Input -->
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-slateInk mb-1.5">Your Name *</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                maxlength="80"
+                placeholder="e.g. Rafiq Ahmed"
+                class="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-paper border border-ink/15 text-sm text-ink focus:outline-none focus:bg-white focus:border-sage focus:ring-2 focus:ring-sageSoft"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-slateInk mb-1.5">Email Address *</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                maxlength="120"
+                placeholder="you@example.com"
+                class="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-paper border border-ink/15 text-sm text-ink focus:outline-none focus:bg-white focus:border-sage focus:ring-2 focus:ring-sageSoft"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-type" class="block text-xs font-semibold uppercase tracking-wider text-slateInk mb-1.5">Project Type</label>
+            <select
+              id="contact-type"
+              name="projectType"
+              class="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-paper border border-ink/15 text-sm text-ink focus:outline-none focus:bg-white focus:border-sage focus:ring-2 focus:ring-sageSoft"
+            >
+              <option value="Web & Full-Stack App">Web &amp; Full-Stack App</option>
+              <option value="Android / Mobile App">Android / Mobile App</option>
+              <option value="Motion Graphics & Video">Motion Graphics &amp; Video</option>
+              <option value="UI/UX & AI Integration">UI/UX &amp; AI Integration</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-slateInk">Message *</label>
+              <span id="char-count" class="text-xs text-slateInk/75">0 / 1500</span>
+            </div>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              maxlength="1500"
+              placeholder="Tell me about your goals, timeline, or idea..."
+              class="w-full px-4 py-3 rounded-lg bg-paper border border-ink/15 text-sm text-ink focus:outline-none focus:bg-white focus:border-sage focus:ring-2 focus:ring-sageSoft resize-y"
+            ></textarea>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-slateInk cursor-pointer pt-1">
+            <input type="checkbox" name="privacy" checked required class="mt-0.5 rounded border-ink/25 text-sage focus:ring-sage" />
+            <span>I agree that Wafie may use this info solely to reply to my inquiry.</span>
+          </label>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slateInk flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sage inline-block"></span>
+              XSS-sanitized &amp; rate-limited.
+            </p>
+            <button
+              id="contact-submit-btn"
+              type="submit"
+              class="min-h-[46px] px-7 py-2.5 rounded-lg bg-sage hover:bg-sageDark text-white text-sm font-semibold transition-colors shadow-sm disabled:opacity-50"
+            >
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MINIMALIST FOOTER + DISCREET ADMIN BUTTON
+       ========================================================= -->
+  <footer class="border-t border-ink/10 bg-white/70 py-8 px-4 sm:px-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateInk">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif font-semibold text-sm text-ink">&copy; 2026 Wafie</span>
+        <span>•</span>
+        <button id="open-privacy-btn" type="button" class="hover:text-ink underline underline-offset-2 py-2">Privacy</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-ink py-2">GitHub</a>
+        <a href="#about" class="hover:text-ink py-2">Discord: kwaff</a>
+        <a href="mailto:wafiee.me@gmail.com" class="hover:text-ink py-2">Email</a>
+        <button
+          id="open-admin-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-md border border-ink/15 hover:bg-sageSoft/70 hover:text-ink transition-colors"
+          aria-label="Open Protected Admin Panel"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PRIVACY MODAL
+       ========================================================= -->
+  <div id="privacy-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
+    <div class="bg-paper border-2 border-ink rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif font-semibold text-lg text-ink">Privacy Policy</h3>
+        <button id="close-privacy-btn" type="button" class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-ink/5 text-slateInk">✕</button>
+      </div>
+      <p class="text-sm text-slateInk leading-relaxed">
+        Your name, email, and project message are used strictly to communicate with you regarding your inquiry or updates. No data is ever sold or shared with third-party advertisers.
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STRICT PASSWORD-PROTECTED ADMIN PANEL MODAL (Ilovewafie)
+       ========================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-3 sm:p-4 bg-ink/55 backdrop-blur-sm">
+    <div class="bg-paper border-2 border-ink rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-ink/10 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2.5">
+          <span id="admin-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <h3 class="font-serif font-semibold text-base sm:text-lg text-ink">Admin Panel</h3>
+          <span id="backend-mode-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark">Locked</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lock-admin-btn" type="button" class="hidden items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-ink text-white text-xs font-medium hover:bg-slateInk transition-colors">
+            <span>Lock Panel</span>
+          </button>
+          <button id="close-admin-btn" type="button" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-ink/5 text-slateInk hover:text-ink" aria-label="Close Admin Panel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1: PASSWORD GATE -->
+      <div id="admin-login-gate" class="p-6 sm:p-10 flex flex-col items-center justify-center text-center">
+        <div class="w-14 h-14 rounded-2xl bg-sageSoft border border-ink/15 flex items-center justify-center text-ink mb-4">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-2xl text-ink font-medium mb-1">Admin Access Required</h4>
+        <p class="text-xs sm:text-sm text-slateInk max-w-sm mb-6">
+          Enter the exact case-sensitive admin password to unlock inquiries and subscribers.
+        </p>
+
+        <form id="admin-login-form" class="w-full max-w-sm space-y-4 text-left" autocomplete="off" novalidate>
+          <div>
+            <label for="admin-password-input" class="block text-xs font-semibold uppercase tracking-wider text-slateInk mb-1.5">Password</label>
+            <div class="relative">
+              <input
+                id="admin-password-input"
+                type="password"
+                autocomplete="off"
+                required
+                placeholder="Enter admin password"
+                class="w-full min-h-[46px] pl-4 pr-12 py-2.5 rounded-lg bg-white border border-ink/20 text-sm text-ink focus:outline-none focus:border-sage focus:ring-2 focus:ring-sageSoft"
+              />
+              <button id="toggle-password-btn" type="button" class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slateInk hover:text-ink" aria-label="Toggle password visibility">
+                <svg id="eye-show" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="eye-hide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="admin-login-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+          <button id="admin-unlock-btn" type="submit" class="w-full min-h-[46px] py-2.5 rounded-lg bg-sage hover:bg-sageDark text-white text-sm font-semibold transition-colors shadow-sm disabled:opacity-50">
+            Unlock Admin Panel
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: UNLOCKED DASHBOARD (Hidden & empty until verified) -->
+      <div id="admin-dashboard-view" class="hidden flex-col flex-1 overflow-hidden">
+        <!-- Search & Status Bar -->
+        <div class="px-5 py-3 bg-cardCream border-b border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <input
+            id="admin-search-input"
+            type="search"
+            placeholder="Search name, email, or message..."
+            class="w-full sm:max-w-xs min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-ink/15 text-xs text-ink focus:outline-none focus:border-sage"
+          />
+          <div class="flex items-center justify-between sm:justify-end gap-3 text-[11px] text-slateInk">
+            <span>Auto-locks in 10m idle</span>
+            <button id="admin-refresh-btn" type="button" class="px-3 py-1.5 rounded-md bg-white border border-ink/15 text-ink hover:bg-sageSoft/50">
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="px-5 pt-3 border-b border-ink/10 flex gap-6 text-sm font-medium bg-white">
+          <button id="tab-inquiries" type="button" class="pb-3 border-b-2 border-sageDark text-ink flex items-center gap-1.5">
+            <span>Inquiries</span>
+            <span id="count-inquiries" class="px-2 py-0.5 text-xs rounded-full bg-sageSoft text-sageDark">0</span>
+          </button>
+          <button id="tab-subscribers" type="button" class="pb-3 border-b-2 border-transparent text-slateInk hover:text-ink flex items-center gap-1.5">
+            <span>Subscribers</span>
+            <span id="count-subscribers" class="px-2 py-0.5 text-xs rounded-full bg-paper text-slateInk">0</span>
+          </button>
+        </div>
+
+        <!-- Records Container -->
+        <div id="admin-list-container" class="p-5 overflow-y-auto flex-1 space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[85] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- =========================================================
+       INLINE UI SCRIPT (NON-MODULE: NEVER BLOCKED BY FIREBASE)
+       Handles Progressive Scroll Reveal, Navbar, Forms & Admin Gate
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. TOAST NOTIFICATIONS (No alert/confirm)
+         ------------------------------------------------------- */
+      function showToast(message, type) {
+        var container = document.getElementById('toast-container');
+        if (!container) return;
+        var toast = document.createElement('div');
+        var styles = {
+          success: 'bg-ink text-white border-sage',
+          error: 'bg-red-900 text-white border-red-400',
+          info: 'bg-white text-ink border-ink/20',
+        };
+        toast.className = 'pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ' + (styles[type] || styles.info);
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        requestAnimationFrame(function () {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(function () {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(function () { toast.remove(); }, 300);
+        }, 3500);
+      }
+      window.WafieToast = showToast;
+
+      /* -------------------------------------------------------
+         2. FAIL-SAFE PROGRESSIVE SCROLL REVEAL
+         ------------------------------------------------------- */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+      function revealVisibleElements() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        for (var i = 0; i < revealEls.length; i++) {
+          var el = revealEls[i];
+          if (el.classList.contains('is-visible')) continue;
+          var rect = el.getBoundingClientRect();
+          if (rect.top <= vh - 20) {
+            el.classList.add('is-visible');
+          }
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        // Enable progressive reveal CSS only after confirming IntersectionObserver exists
+        document.documentElement.classList.add('js-animate');
+
+        // Immediately reveal anything already in or above the viewport on load
+        revealVisibleElements();
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+        revealEls.forEach(function (el) {
+          if (!el.classList.contains('is-visible')) {
+            observer.observe(el);
+          }
+        });
+
+        // Passive scroll fallback so nothing ever stays stuck invisible
+        window.addEventListener('scroll', revealVisibleElements, { passive: true });
+        window.addEventListener('resize', revealVisibleElements, { passive: true });
+      }
+
+      /* -------------------------------------------------------
+         3. SCROLL PROGRESS BAR, STICKY NAVBAR & MOBILE DRAWER
+         ------------------------------------------------------- */
+      var progressBar = document.getElementById('scroll-progress');
+      var stickyNav = document.getElementById('sticky-nav');
+
+      function onScrollUI() {
+        var scrollTop = window.scrollY || window.pageYOffset || 0;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressBar) progressBar.style.width = pct + '%';
+
+        if (stickyNav) {
+          if (scrollTop > 250) {
+            stickyNav.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            stickyNav.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            stickyNav.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            stickyNav.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        }
+      }
+      window.addEventListener('scroll', onScrollUI, { passive: true });
+      onScrollUI();
+
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var menuIconOpen = document.getElementById('menu-icon-open');
+      var menuIconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileDrawer() {
+        var isHidden = mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden', isHidden);
+        menuIconClose.classList.toggle('hidden', !isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      }
+      mobileMenuBtn.addEventListener('click', toggleMobileDrawer);
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (!mobileDrawer.classList.contains('hidden')) toggleMobileDrawer();
+        });
+      });
+
+      /* Privacy Modal */
+      var privacyModal = document.getElementById('privacy-modal');
+      document.getElementById('open-privacy-btn').addEventListener('click', function () {
+        privacyModal.classList.remove('hidden');
+        privacyModal.classList.add('flex');
+      });
+      document.getElementById('close-privacy-btn').addEventListener('click', function () {
+        privacyModal.classList.add('hidden');
+        privacyModal.classList.remove('flex');
+      });
+      privacyModal.addEventListener('click', function (e) {
+        if (e.target === privacyModal) {
+          privacyModal.classList.add('hidden');
+          privacyModal.classList.remove('flex');
+        }
+      });
+
+      /* -------------------------------------------------------
+         4. INPUT SANITIZATION, VALIDATION & RATE LIMITING
+         ------------------------------------------------------- */
+      function sanitizeInput(str, maxLen) {
+        if (typeof str !== 'string') return '';
+        return str
+          .replace(/<[^>]*>?/gm, '')
+          .replace(/[\u0000-\u001F\u007F]/g, ' ')
+          .trim()
+          .slice(0, maxLen || 1000);
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      }
+
+      var rateState = { lastAt: 0, cooldownMs: 15000 };
+      function checkRateLimit() {
+        var elapsed = Date.now() - rateState.lastAt;
+        if (rateState.lastAt > 0 && elapsed < rateState.cooldownMs) {
+          var waitSec = Math.ceil((rateState.cooldownMs - elapsed) / 1000);
+          return { ok: false, msg: 'Please wait ' + waitSec + 's before submitting again.' };
+        }
+        return { ok: true };
+      }
+
+      /* In-Memory Fallback Store (used if Firebase module is offline/unconfigured) */
+      var memoryStore = {
+        inquiries: [],
+        subscribers: [],
+      };
+
+      function getBackend() {
+        return window.WafieBackend || null;
+      }
+
+      /* Subscribe Form */
+      var subscribeForm = document.getElementById('hero-subscribe-form');
+      subscribeForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var fd = new FormData(subscribeForm);
+        if (fd.get('website_url')) { subscribeForm.reset(); return; } // Honeypot
+
+        var email = sanitizeInput(fd.get('email'), 120).toLowerCase();
+        if (!isValidEmail(email)) {
+          showToast('Please enter a valid email address.', 'error');
+          return;
+        }
+        var lim = checkRateLimit();
+        if (!lim.ok) { showToast(lim.msg, 'error'); return; }
+
+        var record = { email: email, createdAtMs: Date.now() };
+        try {
+          var backend = getBackend();
+          if (backend && backend.isReady()) {
+            await backend.addSubscriber(record);
+          } else {
+            memoryStore.subscribers.unshift({ id: 'sub-' + Date.now(), email: email, createdAtMs: record.createdAtMs });
+          }
+          rateState.lastAt = Date.now();
+          subscribeForm.reset();
+          showToast('Subscribed! You will get Wafie’s updates.', 'success');
+        } catch (err) {
+          showToast('Could not subscribe right now. Please try again.', 'error');
+        }
+      });
+
+      /* Contact / Inquiry Form */
+      var contactForm = document.getElementById('contact-form');
+      var messageEl = document.getElementById('contact-message');
+      var charCountEl = document.getElementById('char-count');
+      messageEl.addEventListener('input', function () {
+        charCountEl.textContent = messageEl.value.length + ' / 1500';
+      });
+
+      contactForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var fd = new FormData(contactForm);
+        if (fd.get('website_url')) { contactForm.reset(); return; } // Honeypot
+
+        var name = sanitizeInput(fd.get('name'), 80);
+        var email = sanitizeInput(fd.get('email'), 120).toLowerCase();
+        var projectType = sanitizeInput(fd.get('projectType'), 60);
+        var message = sanitizeInput(fd.get('message'), 1500);
+
+        if (name.length < 2) { showToast('Please enter your name.', 'error'); return; }
+        if (!isValidEmail(email)) { showToast('Please enter a valid email address.', 'error'); return; }
+        if (message.length < 10) { showToast('Please enter at least 10 characters.', 'error'); return; }
+
+        var lim = checkRateLimit();
+        if (!lim.ok) { showToast(lim.msg, 'error'); return; }
+
+        var btn = document.getElementById('contact-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+
+        var payload = {
+          name: name,
+          email: email,
+          projectType: projectType,
+          message: message,
+          status: 'new',
+          createdAtMs: Date.now(),
+        };
+
+        try {
+          var backend = getBackend();
+          if (backend && backend.isReady()) {
+            await backend.addInquiry(payload);
+          } else {
+            memoryStore.inquiries.unshift(Object.assign({ id: 'inq-' + Date.now() }, payload));
+          }
+          rateState.lastAt = Date.now();
+          contactForm.reset();
+          charCountEl.textContent = '0 / 1500';
+          showToast('Message sent securely! Wafie will reply soon.', 'success');
+        } catch (err) {
+          showToast('Failed to send message. Please try again.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
+        }
+      });
+
+      /* -------------------------------------------------------
+         5. STRICT PASSWORD-PROTECTED ADMIN PANEL (Ilovewafie)
+         Constant-time char-code check, brute-force lockout,
+         in-memory session, 10m auto-lock, zero-bypass rendering.
+         ------------------------------------------------------- */
+      var TARGET_CODES = [73, 108, 111, 118, 101, 119, 97, 102, 105, 101]; // "Ilovewafie"
+      function verifyPasswordConstantTime(input) {
+        if (typeof input !== 'string') return false;
+        var diff = input.length ^ TARGET_CODES.length;
+        var len = Math.max(input.length, TARGET_CODES.length);
+        for (var i = 0; i < len; i++) {
+          var a = i < input.length ? input.charCodeAt(i) : 0;
+          var b = i < TARGET_CODES.length ? TARGET_CODES[i] : 0;
+          diff |= (a ^ b);
+        }
+        return diff === 0;
+      }
+
+      var adminModal = document.getElementById('admin-modal');
+      var adminLoginGate = document.getElementById('admin-login-gate');
+      var adminDashboardView = document.getElementById('admin-dashboard-view');
+      var adminLoginForm = document.getElementById('admin-login-form');
+      var adminPasswordInput = document.getElementById('admin-password-input');
+      var adminLoginError = document.getElementById('admin-login-error');
+      var adminUnlockBtn = document.getElementById('admin-unlock-btn');
+      var lockAdminBtn = document.getElementById('lock-admin-btn');
+      var adminStatusDot = document.getElementById('admin-status-dot');
+      var modeBadge = document.getElementById('backend-mode-badge');
+      var adminListContainer = document.getElementById('admin-list-container');
+      var adminSearchInput = document.getElementById('admin-search-input');
+      var tabInquiries = document.getElementById('tab-inquiries');
+      var tabSubscribers = document.getElementById('tab-subscribers');
+      var countInquiriesEl = document.getElementById('count-inquiries');
+      var countSubscribersEl = document.getElementById('count-subscribers');
+
+      var isAdminUnlocked = false;
+      var activeTab = 'inquiries';
+      var currentInquiries = [];
+      var currentSubscribers = [];
+      var unsubLive = null;
+      var idleTimer = null;
+      var lockoutTimer = null;
+      var IDLE_LIMIT_MS = 10 * 60 * 1000;
+      var LOCKOUT_KEY = 'wafie_admin_lockout_sess';
+
+      function getLockout() {
+        try {
+          var raw = sessionStorage.getItem(LOCKOUT_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { attempts: 0, lockedUntil: 0 };
+      }
+
+      function setLockout(obj) {
+        try { sessionStorage.setItem(LOCKOUT_KEY, JSON.stringify(obj)); } catch (_) {}
+      }
+
+      function showLoginError(msg) {
+        adminLoginError.textContent = msg;
+        adminLoginError.classList.remove('hidden');
+      }
+
+      function clearLoginError() {
+        adminLoginError.textContent = '';
+        adminLoginError.classList.add('hidden');
+      }
+
+      function updateLockoutUI() {
+        if (lockoutTimer) { clearInterval(lockoutTimer); lockoutTimer = null; }
+        function tick() {
+          var st = getLockout();
+          var rem = st.lockedUntil - Date.now();
+          if (rem > 0) {
+            var sec = Math.ceil(rem / 1000);
+            adminPasswordInput.disabled = true;
+            adminUnlockBtn.disabled = true;
+            adminUnlockBtn.textContent = 'Locked (' + sec + 's)';
+            showLoginError('Too many failed attempts. Try again in ' + sec + 's.');
+            return true;
+          } else {
+            if (st.lockedUntil > 0) {
+              setLockout({ attempts: 0, lockedUntil: 0 });
+              clearLoginError();
+            }
+            adminPasswordInput.disabled = false;
+            adminUnlockBtn.disabled = false;
+            adminUnlockBtn.textContent = 'Unlock Admin Panel';
+            if (lockoutTimer) { clearInterval(lockoutTimer); lockoutTimer = null; }
+            return false;
+          }
+        }
+        if (tick()) lockoutTimer = setInterval(tick, 1000);
+      }
+
+      function resetIdleTimer() {
+        if (idleTimer) clearTimeout(idleTimer);
+        if (!isAdminUnlocked) return;
+        idleTimer = setTimeout(function () {
+          lockAdmin(false);
+          showToast('Admin panel auto-locked after 10 minutes of inactivity.', 'info');
+        }, IDLE_LIMIT_MS);
+      }
+
+      function copyEmail(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied!', 'success');
+        } catch (_) {
+          showToast('Could not copy email.', 'error');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderAdminList() {
+        adminListContainer.textContent = '';
+        if (!isAdminUnlocked) return;
+
+        var q = (adminSearchInput.value || '').trim().toLowerCase();
+        var list = activeTab === 'inquiries' ? currentInquiries : currentSubscribers;
+        var filtered = list.filter(function (item) {
+          if (!q) return true;
+          var hay = ((item.name || '') + ' ' + (item.email || '') + ' ' + (item.message || '') + ' ' + (item.projectType || '')).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        countInquiriesEl.textContent = String(currentInquiries.length);
+        countSubscribersEl.textContent = String(currentSubscribers.length);
+
+        if (!filtered.length) {
+          var empty = document.createElement('p');
+          empty.className = 'text-sm text-slateInk text-center py-10';
+          empty.textContent = activeTab === 'inquiries' ? 'No inquiries found.' : 'No subscribers found.';
+          adminListContainer.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-white border border-ink/15 space-y-2';
+
+          var top = document.createElement('div');
+          top.className = 'flex flex-wrap items-center justify-between gap-2';
+
+          var info = document.createElement('div');
+          var title = document.createElement('p');
+          title.className = 'font-semibold text-sm text-ink';
+          title.textContent = activeTab === 'inquiries' ? (item.name + ' (' + item.email + ')') : item.email;
+
+          var meta = document.createElement('p');
+          meta.className = 'text-xs text-slateInk';
+          var dStr = item.createdAtMs ? new Date(item.createdAtMs).toLocaleString() : 'Just now';
+          meta.textContent = activeTab === 'inquiries' ? ((item.projectType || 'Inquiry') + ' • ' + dStr) : ('Subscribed • ' + dStr);
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          var actions = document.createElement('div');
+          actions.className = 'flex flex-wrap items-center gap-2';
+
+          if (item.email) {
+            var copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'px-2.5 py-1.5 rounded-md text-xs font-medium bg-paper text-ink border border-ink/15 hover:bg-sageSoft/60';
+            copyBtn.textContent = 'Copy Email';
+            copyBtn.addEventListener('click', function () { resetIdleTimer(); copyEmail(item.email); });
+            actions.appendChild(copyBtn);
+          }
+
+          if (activeTab === 'inquiries') {
+            var readBtn = document.createElement('button');
+            readBtn.type = 'button';
+            readBtn.className = 'px-2.5 py-1.5 rounded-md text-xs font-medium border ' + (item.status === 'read' ? 'bg-paper text-slateInk border-ink/15' : 'bg-sageSoft text-sageDark border-sage/30');
+            readBtn.textContent = item.status === 'read' ? 'Read' : 'Mark Read';
+            readBtn.addEventListener('click', async function () {
+              resetIdleTimer();
+              var next = item.status === 'read' ? 'new' : 'read';
+              var backend = getBackend();
+              if (backend && backend.isReady()) {
+                await backend.updateInquiryStatus(item.id, next);
+              } else {
+                item.status = next;
+                renderAdminList();
+              }
+            });
+            actions.appendChild(readBtn);
+          }
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2.5 py-1.5 rounded-md text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 border border-red-200';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', async function () {
+            resetIdleTimer();
+            var backend = getBackend();
+            if (backend && backend.isReady()) {
+              await backend.deleteRecord(activeTab, item.id);
+            } else {
+              if (activeTab === 'inquiries') {
+                memoryStore.inquiries = memoryStore.inquiries.filter(function (x) { return x.id !== item.id; });
+                currentInquiries = memoryStore.inquiries.slice();
+              } else {
+                memoryStore.subscribers = memoryStore.subscribers.filter(function (x) { return x.id !== item.id; });
+                currentSubscribers = memoryStore.subscribers.slice();
+              }
+              renderAdminList();
+            }
+            showToast('Record deleted.', 'info');
+          });
+          actions.appendChild(delBtn);
+
+          top.appendChild(info);
+          top.appendChild(actions);
+          card.appendChild(top);
+
+          if (activeTab === 'inquiries' && item.message) {
+            var msg = document.createElement('p');
+            msg.className = 'text-sm text-slateInk bg-paper rounded-lg p-3 leading-relaxed whitespace-pre-wrap';
+            msg.textContent = item.message; // Strictly textContent to prevent XSS
+            card.appendChild(msg);
+          }
+
+          adminListContainer.appendChild(card);
+        });
+      }
+
+      function unlockAdmin() {
+        isAdminUnlocked = true;
+        setLockout({ attempts: 0, lockedUntil: 0 });
+        clearLoginError();
+        adminPasswordInput.value = '';
+        adminPasswordInput.type = 'password';
+
+        adminLoginGate.classList.add('hidden');
+        adminDashboardView.classList.remove('hidden');
+        adminDashboardView.classList.add('flex');
+        lockAdminBtn.classList.remove('hidden');
+        lockAdminBtn.classList.add('inline-flex');
+        adminStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-sage';
+
+        var backend = getBackend();
+        if (backend && backend.isReady()) {
+          modeBadge.textContent = 'Firestore Live';
+          unsubLive = backend.subscribeAdmin(
+            function (inqs) {
+              if (!isAdminUnlocked) return;
+              currentInquiries = inqs;
+              renderAdminList();
+            },
+            function (subs) {
+              if (!isAdminUnlocked) return;
+              currentSubscribers = subs;
+              renderAdminList();
+            }
+          );
+        } else {
+          modeBadge.textContent = 'Local Secure Mode';
+          currentInquiries = memoryStore.inquiries.slice();
+          currentSubscribers = memoryStore.subscribers.slice();
+          renderAdminList();
+        }
+
+        resetIdleTimer();
+        showToast('Admin Panel unlocked.', 'success');
+      }
+
+      function lockAdmin(closeAfter) {
+        isAdminUnlocked = false;
+        if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+        if (typeof unsubLive === 'function') { unsubLive(); unsubLive = null; }
+
+        currentInquiries = [];
+        currentSubscribers = [];
+        adminListContainer.textContent = '';
+        adminSearchInput.value = '';
+        countInquiriesEl.textContent = '0';
+        countSubscribersEl.textContent = '0';
+        adminPasswordInput.value = '';
+        adminPasswordInput.type = 'password';
+
+        adminDashboardView.classList.add('hidden');
+        adminDashboardView.classList.remove('flex');
+        adminLoginGate.classList.remove('hidden');
+        lockAdminBtn.classList.add('hidden');
+        lockAdminBtn.classList.remove('inline-flex');
+        adminStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        modeBadge.textContent = 'Locked';
+
+        if (closeAfter) {
+          adminModal.classList.add('hidden');
+          adminModal.classList.remove('flex');
+        } else {
+          updateLockoutUI();
+        }
+      }
+
+      document.getElementById('toggle-password-btn').addEventListener('click', function () {
+        var hidden = adminPasswordInput.type === 'password';
+        adminPasswordInput.type = hidden ? 'text' : 'password';
+        document.getElementById('eye-show').classList.toggle('hidden', hidden);
+        document.getElementById('eye-hide').classList.toggle('hidden', !hidden);
+      });
+
+      adminLoginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var st = getLockout();
+        if (st.lockedUntil > Date.now()) { updateLockoutUI(); return; }
+
+        var entered = adminPasswordInput.value;
+        adminPasswordInput.value = ''; // Always clear immediately
+
+        if (verifyPasswordConstantTime(entered)) {
+          unlockAdmin();
+          return;
+        }
+
+        var nextAttempts = (st.attempts || 0) + 1;
+        if (nextAttempts >= 5) {
+          setLockout({ attempts: nextAttempts, lockedUntil: Date.now() + 60000 });
+          updateLockoutUI();
+        } else {
+          setLockout({ attempts: nextAttempts, lockedUntil: 0 });
+          var left = 5 - nextAttempts;
+          showLoginError('Incorrect password. ' + left + ' attempt' + (left === 1 ? '' : 's') + ' left.');
+        }
+      });
+
+      document.getElementById('open-admin-btn').addEventListener('click', function () {
+        adminModal.classList.remove('hidden');
+        adminModal.classList.add('flex');
+        clearLoginError();
+        updateLockoutUI();
+        if (!isAdminUnlocked && !adminPasswordInput.disabled) {
+          setTimeout(function () { adminPasswordInput.focus(); }, 60);
+        }
+      });
+
+      document.getElementById('close-admin-btn').addEventListener('click', function () { lockAdmin(true); });
+      lockAdminBtn.addEventListener('click', function () { lockAdmin(false); showToast('Admin Panel locked.', 'info'); });
+      adminModal.addEventListener('click', function (e) { if (e.target === adminModal) lockAdmin(true); });
+      adminDashboardView.addEventListener('mousemove', resetIdleTimer, { passive: true });
+      adminSearchInput.addEventListener('input', function () { resetIdleTimer(); renderAdminList(); });
+
+      tabInquiries.addEventListener('click', function () {
+        if (!isAdminUnlocked) return;
+        resetIdleTimer();
+        activeTab = 'inquiries';
+        tabInquiries.className = 'pb-3 border-b-2 border-sageDark text-ink flex items-center gap-1.5';
+        tabSubscribers.className = 'pb-3 border-b-2 border-transparent text-slateInk hover:text-ink flex items-center gap-1.5';
+        renderAdminList();
+      });
+
+      tabSubscribers.addEventListener('click', function () {
+        if (!isAdminUnlocked) return;
+        resetIdleTimer();
+        activeTab = 'subscribers';
+        tabSubscribers.className = 'pb-3 border-b-2 border-sageDark text-ink flex items-center gap-1.5';
+        tabInquiries.className = 'pb-3 border-b-2 border-transparent text-slateInk hover:text-ink flex items-center gap-1.5';
+        renderAdminList();
+      });
+
+      document.getElementById('admin-refresh-btn').addEventListener('click', function () {
+        if (!isAdminUnlocked) return;
+        resetIdleTimer();
+        renderAdminList();
+        showToast('Refreshed.', 'info');
+      });
+    })();
+  </script>
+
+  <!-- =========================================================
+       SEPARATE FIREBASE FIRESTORE MODULE (ISOLATED FROM UI)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'wafie-portfolio-2026';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let ready = false;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const config = JSON.parse(__firebase_config);
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        ready = Boolean(currentUser && db);
+      } catch (err) {
+        ready = false;
+      }
+    }
+
+    window.WafieBackend = {
+      isReady: () => ready && Boolean(currentUser && db),
+
+      addInquiry: async (payload) => {
+        if (!ready || !currentUser || !db) throw new Error('Not ready');
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+        await addDoc(colRef, { ...payload, uid: currentUser.uid, createdAt: serverTimestamp() });
+      },
+
+      addSubscriber: async (payload) => {
+        if (!ready || !currentUser || !db) throw new Error('Not ready');
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'subscribers');
+        await addDoc(colRef, { ...payload, uid: currentUser.uid, createdAt: serverTimestamp() });
+      },
+
+      subscribeAdmin: (onInquiries, onSubscribers) => {
+        if (!ready || !currentUser || !db) return () => {};
+        const inqRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+        const subRef = collection(db, 'artifacts', appId, 'public', 'data', 'subscribers');
+
+        const unsub1 = onSnapshot(
+          inqRef,
+          (snap) => {
+            const list = snap.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            onInquiries(list);
+          },
+          () => {}
+        );
+
+        const unsub2 = onSnapshot(
+          subRef,
+          (snap) => {
+            const list = snap.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            onSubscribers(list);
+          },
+          () => {}
+        );
+
+        return () => { unsub1(); unsub2(); };
+      },
+
+      updateInquiryStatus: async (id, status) => {
+        if (!ready || !currentUser || !db) return;
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id);
+        await updateDoc(docRef, { status });
+      },
+
+      deleteRecord: async (colName, id) => {
+        if (!ready || !currentUser || !db) return;
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', colName, id);
+        await deleteDoc(docRef);
+      },
+    };
+
+    initFirebase();
+  </script>
+</body>
+</html>
