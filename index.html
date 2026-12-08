@@ -1056,7 +1056,7 @@
   </div>
 
   <!-- =========================================================
-       STRICT PASSWORD-PROTECTED ADMIN PANEL MODAL (Ilovewafie)
+       ADMIN PANEL MODAL (Firebase Auth sign-in, v1.5.2)
        ========================================================= -->
   <!-- v1.5.1: Admin Panel is now full screen -->
   <div id="admin-modal" class="fixed inset-0 z-[75] hidden bg-ink/55 backdrop-blur-sm">
@@ -1091,10 +1091,21 @@
         </div>
         <h4 class="font-serif text-2xl text-ink font-medium mb-1">Admin Access Required</h4>
         <p class="text-xs sm:text-sm text-slateInk max-w-sm mb-6">
-          Enter the exact case-sensitive admin password to unlock inquiries and subscribers.
+          Sign in with the admin account to unlock inquiries and subscribers.
         </p>
 
         <form id="admin-login-form" class="w-full max-w-sm space-y-4 text-left" autocomplete="off" novalidate>
+          <div>
+            <label for="admin-email-input" class="block text-xs font-semibold uppercase tracking-wider text-slateInk mb-1.5">Email</label>
+            <input
+              id="admin-email-input"
+              type="email"
+              autocomplete="off"
+              required
+              value="portfolio-admin@wafie.app"
+              class="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-white border border-ink/20 text-sm text-ink focus:outline-none focus:border-sage focus:ring-2 focus:ring-sageSoft"
+            />
+          </div>
           <div>
             <label for="admin-password-input" class="block text-xs font-semibold uppercase tracking-wider text-slateInk mb-1.5">Password</label>
             <div class="relative">
@@ -1533,27 +1544,19 @@
       });
 
       /* -------------------------------------------------------
-         5. STRICT PASSWORD-PROTECTED ADMIN PANEL (Ilovewafie)
-         Constant-time char-code check, brute-force lockout,
-         in-memory session, 10m auto-lock, zero-bypass rendering.
+         5. ADMIN PANEL — FIREBASE AUTH SIGN-IN (v1.5.2)
+         No password lives in this file anymore. Unlock signs in
+         with the dedicated admin account; Firestore rules admit
+         only that account's UID for read/update/delete.
+         Brute-force lockout, in-memory session, 10m auto-lock,
+         zero-bypass rendering.
          ------------------------------------------------------- */
-      var TARGET_CODES = [73, 108, 111, 118, 101, 119, 97, 102, 105, 101]; // "Ilovewafie"
-      function verifyPasswordConstantTime(input) {
-        if (typeof input !== 'string') return false;
-        var diff = input.length ^ TARGET_CODES.length;
-        var len = Math.max(input.length, TARGET_CODES.length);
-        for (var i = 0; i < len; i++) {
-          var a = i < input.length ? input.charCodeAt(i) : 0;
-          var b = i < TARGET_CODES.length ? TARGET_CODES[i] : 0;
-          diff |= (a ^ b);
-        }
-        return diff === 0;
-      }
 
       var adminModal = document.getElementById('admin-modal');
       var adminLoginGate = document.getElementById('admin-login-gate');
       var adminDashboardView = document.getElementById('admin-dashboard-view');
       var adminLoginForm = document.getElementById('admin-login-form');
+      var adminEmailInput = document.getElementById('admin-email-input');
       var adminPasswordInput = document.getElementById('admin-password-input');
       var adminLoginError = document.getElementById('admin-login-error');
       var adminUnlockBtn = document.getElementById('admin-unlock-btn');
@@ -1716,6 +1719,7 @@
           var rem = st.lockedUntil - Date.now();
           if (rem > 0) {
             var sec = Math.ceil(rem / 1000);
+            adminEmailInput.disabled = true;
             adminPasswordInput.disabled = true;
             adminUnlockBtn.disabled = true;
             adminUnlockBtn.textContent = 'Locked (' + sec + 's)';
@@ -1726,6 +1730,7 @@
               setLockout({ attempts: 0, lockedUntil: 0 });
               clearLoginError();
             }
+            adminEmailInput.disabled = false;
             adminPasswordInput.disabled = false;
             adminUnlockBtn.disabled = false;
             adminUnlockBtn.textContent = 'Unlock Admin Panel';
@@ -2091,9 +2096,16 @@
       }
 
       function lockAdmin(closeAfter) {
+        var wasUnlocked = isAdminUnlocked;
         isAdminUnlocked = false;
         if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
         if (typeof unsubLive === 'function') { unsubLive(); unsubLive = null; }
+        // v1.5.2: leaving the panel signs the admin out and restores the
+        // anonymous session, so public forms keep working afterwards.
+        if (wasUnlocked) {
+          var backend = getBackend();
+          if (backend && backend.signOutAdmin) { backend.signOutAdmin(); }
+        }
 
         currentInquiries = [];
         currentSubscribers = [];
@@ -2146,23 +2158,40 @@
         var st = getLockout();
         if (st.lockedUntil > Date.now()) { updateLockoutUI(); return; }
 
+        var email = (adminEmailInput.value || '').trim();
         var entered = adminPasswordInput.value;
         adminPasswordInput.value = ''; // Always clear immediately
 
-        if (verifyPasswordConstantTime(entered)) {
-          unlockAdmin();
+        var backend = getBackend();
+        if (!backend || !backend.isReady() || !backend.signInAdmin) {
+          showLoginError('Backend not ready yet. Please try again in a moment.');
           return;
         }
-
-        var nextAttempts = (st.attempts || 0) + 1;
-        if (nextAttempts >= 5) {
-          setLockout({ attempts: nextAttempts, lockedUntil: Date.now() + 60000 });
-          updateLockoutUI();
-        } else {
-          setLockout({ attempts: nextAttempts, lockedUntil: 0 });
-          var left = 5 - nextAttempts;
-          showLoginError('Incorrect password. ' + left + ' attempt' + (left === 1 ? '' : 's') + ' left.');
-        }
+        adminUnlockBtn.disabled = true;
+        adminUnlockBtn.textContent = 'Signing in…';
+        backend.signInAdmin(email, entered).then(function () {
+          adminUnlockBtn.disabled = false;
+          adminUnlockBtn.textContent = 'Unlock Admin Panel';
+          unlockAdmin();
+        }).catch(function (err) {
+          adminUnlockBtn.disabled = false;
+          adminUnlockBtn.textContent = 'Unlock Admin Panel';
+          var code = (err && err.code) || '';
+          if (code === 'auth/too-many-requests') {
+            setLockout({ attempts: 5, lockedUntil: Date.now() + 60000 });
+            updateLockoutUI();
+            return;
+          }
+          var nextAttempts = (st.attempts || 0) + 1;
+          if (nextAttempts >= 5) {
+            setLockout({ attempts: nextAttempts, lockedUntil: Date.now() + 60000 });
+            updateLockoutUI();
+          } else {
+            setLockout({ attempts: nextAttempts, lockedUntil: 0 });
+            var left = 5 - nextAttempts;
+            showLoginError('Incorrect email or password. ' + left + ' attempt' + (left === 1 ? '' : 's') + ' left.');
+          }
+        });
       });
 
       document.getElementById('open-admin-btn').addEventListener('click', function () {
@@ -2279,7 +2308,7 @@
 </script>
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
       collection,
@@ -2345,6 +2374,25 @@
         if (!ready || !currentUser || !db) throw new Error('Not ready');
         const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'notes');
         await addDoc(colRef, { ...payload, uid: currentUser.uid, createdAt: serverTimestamp() });
+      },
+
+      // v1.5.2: admin sign-in (email+password) — the ONLY way to read/update/delete.
+      // The old embedded panel password is gone; Firestore rules admit only this UID.
+      signInAdmin: async (email, password) => {
+        if (!ready || !db) throw new Error('Not ready');
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        currentUser = cred.user;
+        ready = Boolean(currentUser && db);
+        return cred.user;
+      },
+
+      signOutAdmin: async () => {
+        try { await signOut(auth); } catch (_) {}
+        try {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+          ready = Boolean(currentUser && db);
+        } catch (_) { currentUser = null; ready = false; }
       },
 
       updateInquiryFields: async (id, fields) => {
